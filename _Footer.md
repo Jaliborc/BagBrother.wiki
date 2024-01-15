@@ -1,1 +1,1 @@
-This is the _Wildpants_ wiki. [Wiki Home](https://github.com/tullamods/Wildpants/wiki)
+This is the _BagBrother_ wiki. [Wiki Home](https://github.com/jaliborc/BagBrother/wiki)
