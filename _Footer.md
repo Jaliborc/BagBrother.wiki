@@ -1,1 +1,1 @@
-This is the _BagBrother_ wiki. [Wiki Home](https://github.com/jaliborc/BagBrother/wiki)
+This is the _Bagnon_ and _Bagnonium_ wiki. [Wiki Home](https://github.com/jaliborc/BagBrother/wiki)
