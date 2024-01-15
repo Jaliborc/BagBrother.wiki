@@ -1,4 +1,4 @@
-# Wildpants :jeans:
+# BagBrother :handbag:
 **For Users**  
 [FAQ](Frequently-Asked-Quentions)  
 [Existing Plugins](Plugins)  
