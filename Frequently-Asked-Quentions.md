@@ -39,14 +39,7 @@ Before submitting an issue, please make sure your problem cannot be solved by on
 > * **Short answer:** _Forever_ has been replaced by BagBrother, while _Tooltips_ has been included in the addon itself.
 > * **Long answer:** Relax. No one has taken your precious features. Now Bagnon comes with BagBrother, a caching system shared with Combuctor, and supports other caching systems, such as [Armory](http://www.curse.com/addons/wow/armory) and [BagSync](http://www.curse.com/addons/wow/bagsync). A new option to enable the tooltip counts has been added to the general configuration.
 
-## Specific for Bagnon
-### How do I display tokens?
-> * **Short answer:** Install [Bagnon Currencies](https://wow.curseforge.com/projects/bagnon-currencies)
-> * **Long answer:** In Bagnon's options menu, you need to have the option "Enable databroker frame" ticked. If that is enabled, you should see an area looking like "< >" on the lower end of the bag window, next to the money display. Those "<" are arrows on which you can click to cycle through your Broker plugins, like Bagnon Currencies.
-    
-> When you have no other plugins, Bagnon Currenciesshould show right up, otherwise you'll have to click a few times until you see either your tracked currencies or an empty area. If the latter shows up, just mark the currencies you want to watch.
-
-### How do I disable Bagnon's guild bank or void storage?
+### How do I disable guild bank or void storage?
 > 1. Go to the character selection screen (the one that shows up after entering your account name and password or after logging out a character).
 > 2. Click on the "Addons" button on the lower left corner of your screen.
 > 3. Look for "Bagnon GuildBank" or "Bagnon VoidStorage" option and uncheck it
