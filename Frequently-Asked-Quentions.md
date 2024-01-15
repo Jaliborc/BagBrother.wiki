@@ -11,17 +11,10 @@ Before submitting an issue, please make sure your problem cannot be solved by on
 ### How do I sort items to the bottom of the window?
 >  Enable "Reverse slot ordering" at frame options menu.
 
-### I cannot see the items at the bank or other characters!
-> * **Short answer**: make sure you have BagBrother enabled (comes packed with Bagnon and Combuctor).
-> * **Long answer**: BagBrother caches the items for offline view. Without it, the addon does not know what you have stored at your other characters or in the bank. If you cannot find it in the addons list, then something might have gone wrong with your installation. Try to uninstall and reinstall it **manually**.
-
 ### How do I deposit/withdraw items from the void storage?
 > 1. Right click the items you want to move.
 > 2. Click on the "Transfer" button at the lower right corner of the void storage window.
 > 3. A confirmation popup will appear. Confirm your deposit.
-
-### How do I deposit all reagents in the reagent bank?
-> Right click on the sorting button at the top of the bank window.
 
 ### How do I disable the item counts in tooltips?
 > 1. Open the _Game Menu_ (press _esc_)
