@@ -8,7 +8,7 @@ The addon object and every UI component provide these methods:
 
 Thus, you can listen to an event as either:
 
-    Bagnon.RegisterSignal('MyAddon', 'UPDATE_ALL', myCallback)
+    BagBrother.RegisterSignal('MyAddon', 'UPDATE_ALL', myCallback)
     AceEvent.RegisterMessage('MyAddon', 'BagnonUPDATE_ALL', myCallback)
 
 This page lists the events currently used in _Bagnon_ and _Combuctor_, as it can be potentially useful when making plugins. It also helps keeping me sane. For more information on the API used to register and fire the events, look at  [AceEvent-3.0](https://www.wowace.com/projects/ace3) documentation. 
