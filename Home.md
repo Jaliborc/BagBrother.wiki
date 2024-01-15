@@ -5,7 +5,7 @@ Welcome to the _Bagnon_ and _Bagnonium_ wiki! These pages can help new and old u
 * Want to master the item search engine? See the [search syntax](https://github.com/Jaliborc/LibItemSearch-1.2/wiki/Search-Syntax).
 
 ## For Developers
-Wildpants provides a rich API for developing plugins or addons that interact with _Bagnon_ or _Combuctor_:
+Wildpants provides a rich API for developing plugins or addons that interact with _Bagnon_ and _Bagnonium_:
 * [Item Ruleset API](Ruleset-API)
 * [Custom Events](Custom-Events)
 * [Sorting Items](Sorting-Items)
