@@ -26,9 +26,10 @@ The following events affect all Wildpants frames. They are used by frames to com
 Name | Sent by | Used by | Description
 ------------ | ------------- | ------------- | ------------
 UPDATE_ALL | Configuration menus | All components | Refresh every UI component
-RULES_LOADED | Ruleset API | _ruleFilter_ | Fired after one or more rulesets are registered or updated
-SEARCH_CHANGED | Search boxes | _item_ | Fired when the global search query has been changed
-FLASH_ITEM (_itemID_) | _item_ | _item_ | Flash every item with the given _itemID_
+RULES_LOADED | Ruleset API | _Frame_, _RuleFilter_ | Fired after one or more rulesets are registered or updated
+SKINS_LOADED| Skin API | _Frame_ | Fired after one or more rulesets are registered or updated
+SEARCH_CHANGED | Search boxes | _Item_ | Fired when the global search query has been changed
+FLASH_ITEM (_itemID_) | _Item_ | _Item_ | Flash every item with the given _itemID_
 
 :bulb: `UPDATE_ALL` can be fired by calling `Addon:UpdateFrames()`
 
@@ -42,21 +43,21 @@ Current frame events are as follows:
 
 Name | Sent by | Used by | Description
 ------------ | ------------- | ------------- | ------------
-PLAYER_CHANGED | _playerDropdown_ | Multiple components | The player to be displayed has been changed
-FILTERS_CHANGED | Multiple components | _itemFrame_ | Parameters dictating which items should be shown (bags, quality, rule, subrule) have changed
-QUALITY_CHANGED | _qualityButton_ | _qualityButton_ | The item qualities selected have changed
-RULE_CHANGED (_ruleID_) | _sideTab_ | _sideTab_, _bottomFilter_ | The rule selected has changed
-SUBRULE_CHANGED (_ruleID_) | _bottomTab_ | _bottomTab_ | The subrule selected has changed
-BAG_TOGGLED (_bagID_) | _bag_ | | A bag visibility has been toggled
-BAG_FRAME_TOGGLED | _bagToggle_ | _bagFrame_, _frame_ | The _bagFrame_ visibility has been toggled
-FOCUS_BAG (_bagID_) | _bag_ | _item_ | The items in the given bag slot should be highlighted. _bagID_ is ´nil´ if none should
-ELEMENT_RESIZED | _itemFrame_, _currencyTracker_ | _frame_ | The dimentions of a component of the frame has changed
+PLAYER_CHANGED | _OfflineSelector_ | Multiple components | The player to be displayed has been changed
+FILTERS_CHANGED | Multiple components | _ItemGroup_ | Parameters dictating which items should be shown (bags, quality, rule, subrule) have changed
+QUALITY_CHANGED | _QualityButton_ | _QualityButton_ | The item qualities selected have changed
+RULE_CHANGED (_ruleID_) | _SideTab_ | _SideTab_, _BottomFilter_ | The rule selected has changed
+SUBRULE_CHANGED (_ruleID_) | _BottomTab_ | _BottomTab_ | The subrule selected has changed
+BAG_TOGGLED (_bagID_) | _Bag_ | | A bag visibility has been toggled
+BAG_FRAME_TOGGLED | _BagToggle_ | _BagGroup_, _Frame_ | The _bagFrame_ visibility has been toggled
+FOCUS_BAG (_bagID_) | _Bag_ | _Item_ | The items in the given bag slot should be highlighted. _bagID_ is ´nil´ if none should
+ELEMENT_RESIZED | _ItemGroup_, _CurrencyTracker_ | _frame_ | The dimentions of a component of the frame has changed
 
 :bulb: `FILTERS_CHANGED` is a generalization of the `QUALITY_CHANGED`, `RULE_CHANGED`, `SUBRULE_CHANGED` and `BAG_TOGGLED` events. If you fire any of these events, you should also fire `FILTERS_CHANGED`.
 
 Frame messages are implemented as a global message prefixed by the ID of the frame in question (result ain't pretty, but efficient). Thus, you can still access these events in a 3rd party mod. For example:
 
-    Bagnon.RegisterSignal('MyAddon', 'inventoryPLAYER_CHANGED', myCallback)
+    BagBrother.RegisterSignal('MyAddon', 'inventoryPLAYER_CHANGED', myCallback)
     AceEvent.RegisterMessage('MyAddon', 'BagnoninventoryPLAYER_CHANGED', myCallback)
 
-Would register a callback to be fired when a different character in the Bagnon inventory frame is selected.
+Would register a callback to be fired when a different character in the Bagnon or Bagnonium inventory frame is selected.
