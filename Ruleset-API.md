@@ -1,12 +1,16 @@
-_Bagnon_ and _Combuctor_ allow you to create custom rulesets.
+_Bagnon_ and _Bagnonium_ allow you to create custom rulesets.
 
-As rulesets are managed through a shared API in _Wildpants_, registering a rule in one addon is exactly the same as on the other. You can even make a plugin that supports both addons, if you just check first which one is being used:
+As rulesets are managed through a shared API in _BagBrother_, registering a rule in one addon is exactly the same as on the other. You can makea plugin that supports both addons, if you check first which one is being used, or by referring to `BagBrother` instead:
 
 ````
-  local Addon = Bagnon or Combuctor
+  local Addon = Bagnon or Bagnonium
+
+  -- equivalent
+  Addon.Frames:Get('bank')
+  BagBrother.Frames:Get('bank')
 ````
 
-In the remainder of the page, consider `Addon` to correspond to either one.
+In the remainder of the page, consider `Addon` to correspond to either _Bagnon_ and _Bagnonium_.
 
 ## Registering Rulesets
 #### `Addon.Rules:New(id, name, icon, func)`
