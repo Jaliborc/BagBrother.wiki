@@ -1,6 +1,6 @@
 _Bagnon_ and _Bagnonium_ allow you to create custom rulesets.
 
-As rulesets are managed through a shared API in _BagBrother_, registering a rule in one addon is exactly the same as on the other. You can makea plugin that supports both addons, if you check first which one is being used, or by referring to `BagBrother` instead:
+As rulesets are managed through a shared API in _BagBrother_, registering a rule in one addon is exactly the same as on the other. You can make a plugin that supports both addons, if you check first which one is being used, or by referring to `BagBrother` instead:
 
 ````
   local Addon = Bagnon or Bagnonium
