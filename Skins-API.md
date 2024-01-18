@@ -23,7 +23,7 @@ template | string | Name of the xml template to use.
 
 Any type of skin can be achieved through the use of the template and callbacks alone. However, a few optional parameters are available as well that simplify common operations:
 
-Optional Proprieties | Type | Description
+Optional Parameters | Type | Description
 ------------ | ------------- | -------------
 x, y, x1, y1 | numbers | Repositions the entire background frame in relation to the panel. |
 cloxeX, closeY | numbers| Repositions the close button. |
