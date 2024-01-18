@@ -16,7 +16,7 @@ This template will be applied to a frame that will act as a background forthe _B
 ## Parameters
 As described, `Skins:Register` has two mandatory proprieties:
 
-Required Parameters | Type | Description
+Required | Type | Description
 ------------ | ------------- | -------------
 id | string (unique) | A unique identifier for your skin. It should not change and will appear in the options menu.
 template | string | Name of the xml template to use.
