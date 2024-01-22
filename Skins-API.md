@@ -11,7 +11,7 @@ BagBrother.Skins:Register {
   template: 'MyXMLTemplate'
 }
 ```
-This template will be applied to a frame that will act as a background forthe _Bagnon_/_Bagnonium_ panel.
+This template will be applied to a frame that will act as a background for the _Bagnon_/_Bagnonium_ panel.
 
 ## Parameters
 As described, `Skins:Register` has two mandatory proprieties:
