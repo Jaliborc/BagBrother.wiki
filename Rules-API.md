@@ -61,6 +61,6 @@ Notice that `filter` is not mandatory. This is because there are alternate propr
 Optional| Type | Description
 ------------ | ------------- | -------------
 filter | function | The filtering function, described above. |
-macro | string | Overwrites `filter` and implements a (macro filter)[Macros]. |
+macro | string | Overwrites `filter` and implements a [macro filter](Macros). |
 search | string | Overwrites `filter` and implements a search filter, using [LibItemSearch](https://github.com/Jaliborc/ItemSearch-1.3/wiki/Search-Syntax). |
 static | boolean | If enabled, rule will not be recalculated whenever items change, only when bags do. Used to optimize performance. |
