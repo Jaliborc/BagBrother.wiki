@@ -28,7 +28,9 @@ Optional Parameters | Type | Description
 x, y, x1, y1 | numbers | Repositions the entire background frame in relation to the panel. |
 cloxeX, closeY | numbers| Repositions the close button. |
 font | font/string | Changes the font of the panel header. |
-fontH | font/string | Changes the highlight font of the panel header.  |
+fontH | font/string | Changes the highlight font of the panel header. |
+margin | number | Shifts exterior elements (tabs) in relation to the edges of the panel. |
+inset | number | Shifts interior elements (items, bags) away from the panel edges, keeping the header unchanged. |
 
 ## Callbacks
 Additional functionality can be achieved through the use of callbacks. For example, if `centerColor` or `borderColor` are defined, the addon will allow the user to configure the corresponding colors, while `load`, `layout` and `reset` allow you to customize the addon panel itself. The first argument passed to all callbacks is the background `frame` created using your xml template.
