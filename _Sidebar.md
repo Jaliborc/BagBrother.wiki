@@ -6,6 +6,6 @@
 
 **For Developers**  
 [Skins API](Skins-API)  
-[Ruleset API](Ruleset-API)  
+[Rules API](Rules-API)  
 [Custom Events](Custom-Events)  
 [Sorting Items](Sorting-Items)
