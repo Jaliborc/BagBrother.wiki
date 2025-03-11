@@ -1,75 +1,66 @@
-_Bagnon_ and _Bagnonium_ allow you to create custom rulesets.
+_Bagnon_ and _Bagnonium_ allow you to create custom rules for filtering items.
 
-As rulesets are managed through a shared API in _BagBrother_, registering a rule in one addon is exactly the same as on the other. You can make a plugin that supports both addons, if you check first which one is being used, or by referring to `BagBrother` instead:
+Rules are managed through a shared API in _BagBrother_, registering a rules in one addon is exactly the same as on the other. In the remainder of this page, please consider `BagBrother` to correspond to either _Bagnon_ and _Bagnonium_.
 
-````
-  local Addon = Bagnon or Bagnonium
+## Basic Usage
+To register a rule, besides picking a title and an icon, all you need is to write a function:
 
-  -- equivalent
-  Addon.Frames:Get('bank')
-  BagBrother.Frames:Get('bank')
-````
-
-In the remainder of the page, consider `Addon` to correspond to either _Bagnon_ and _Bagnonium_.
-
-## Registering Rulesets
-#### `Addon.Rules:New(id, name, icon, func)`
-Registers a new ruleset with the given `id`. If `id` is already registered, this will update the registered rule with the new parameters provided. Errors if `id` is not a string.
-
-````
-Addon.Rules:New('myrule', 'My Ruleset', 'bananas.tga', function(player, bag, slot, bagInfo, itemInfo)
-  return itemInfo.link == bananaLink
-end)
-````
-
-Rulesets can also be hierarchized into subsets. This is done through the rule `id` in a similar fashion to web URLs. However, to register a subset, the parent subset must already be registered:
-````
--- works
-Addon.Rules:New('myrule/subset', 'My Subset', 'single_banana.tga', function(player, bag, slot, bagInfo, itemInfo)
-  return itemInfo.id == bananaID and itemInfo.count == 1
-end)
-
--- will error
-Addon.Rules:New('unknownrule/subset', 'My Subset', 'single_banana.tga', function(player, bag, slot, bagInfo, itemInfo)
-  return slot == 2 and itemInfo.count > 1
-end)
-````
-
-:warning: While this API supports unlimited levels of hierarchization, _Bagnon_ and _Combuctor_ will only display the first two levels. Thus, registering any rule beyond that level will have no visible effect.
-
-## Accessing Rulesets
-#### `Addon.Rules:Get(id)`
-Returns a data structure with all the information pertaining the requested ruleset and its subsets.  
-If the ruleset is not registered, return nil.
-
-In our example case, requesting `myrule` would return:
-````
-{
-  id = 'myrule',
-  name = 'My Ruleset',
-  icon = 'bananas.tga',
-  func = @firstFunction
-  children = {
-     {
-        id = 'myrule/subset',
-        name = 'My Subset',
-        icon = 'single_banana.tga',
-        func = @secondFunction,
-        children = {}
-     }
-  }
+```lua
+BagBrother.Rules:Register {
+  id: 'MyRule',
+  title: 'My Rule',
+  icon: 'SomeIcon.jpg',
+  filter: function(frame, bag, slot, family, info)
+     -- your logic goes here
+  end
 }
-````
+```
 
-#### `Addon.Rules:Iterate()`
-Returns an iterator over all registered rules. In our example case, this would include both _My Ruleset_ and _My Subset_.   
-Usage example:
+Whenever a rule is selected, its `filter` function is called once per item slot in that frame, to ask whether it should be shown or hidden. Here are a few examples of simple `filter` functions:
 
-````
-for id, rule in Addon.Rules:Iterate() do
-   print(rule.name .. ' is registered!')
+```lua
+function(frame, bag, slot, family, info)
+     return true -- shows all slots
 end
-````
 
-#### `Addon.Rules:IterateParents()`
-Similar to the previous method. Returns an iterator over all registered rules at the top level of the hierarchy. In our example case, this would only include _My Ruleset_. 
+function(frame, bag, slot, family, info)
+     return false -- shows no slot
+end
+
+function(frame, bag, slot, family, info)
+     return bag == 0 -- shows backpack only
+end
+
+function(frame, bag, slot, family, info)
+     return slot == 1 -- shows the first slot of each bag
+end
+```
+
+## Function Arguments
+As described, the `filter` function is called, for each slot, with 5 arguments:
+
+Argument | Type | Description
+------------ | ------------- | -------------
+_frame_ | _frame_ | _Panel being filtered. Only useful in advanced use cases._
+bag | number | The [ID](https://warcraft.wiki.gg/wiki/BagID) of the bag being tested.
+slot | number | Index of the slot inside the bag.
+family  | number | [Type](https://warcraft.wiki.gg/wiki/ItemFamily) of the bag (0x80000 for reagent bags; -0x1 for account tabs).
+info | table | [Information](https://warcraft.wiki.gg/wiki/API_C_Container.GetContainerItemInfo#Returns) about the item in the slot.
+
+## Parameters
+`Rules:Register` has three mandatory proprieties:
+
+Required | Type | Description
+------------ | ------------- | -------------
+id | string (unique) | A unique identifier for your rule. It should never change.
+title | string | Name of your rule which will appear in the UI.
+icon | string/number | [AtlasID](https://warcraft.wiki.gg/wiki/AtlasID), [FileID](https://warcraft.wiki.gg/wiki/FileDataID) or file path to a [texture](https://warcraft.wiki.gg/wiki/API_TextureBase_SetTexture).
+
+Notice that `filter` is not mandatory. This is because there are alternate proprieties for implementing the filtering function, which mimic user-made rules. Here is the full list of optional parameters:
+
+Optional| Type | Description
+------------ | ------------- | -------------
+filter | function | The filtering function, described above. |
+macro | string | Overwrites `filter` and implements a macro filter. |
+search | string | Overwrites `filter` and implements a search filter, using [LibItemSearch](https://github.com/Jaliborc/ItemSearch-1.3/wiki/Search-Syntax). |
+static | boolean | If enabled, rule will not be recalculated whenever items change, only when bags do. Used to optimize performance. |
