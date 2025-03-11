@@ -7,6 +7,6 @@ Welcome to the _Bagnon_ and _Bagnonium_ wiki! These pages can help new and old u
 ## For Developers
 Wildpants provides a rich API for developing plugins or addons that interact with _Bagnon_ and _Bagnonium_:
 * [Skins API](Skins-API)
-* [Rulesets API](Ruleset-API)
+* [Rules API](Rules-API)
 * [Custom Events](Custom-Events)
 * [Sorting Items](Sorting-Items)
