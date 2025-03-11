@@ -1,8 +1,8 @@
 # BagBrother :handbag:
 **For Users**  
-[FAQ](Frequently-Asked-Quentions)  
 [Existing Plugins](Plugins)  
 [Search Syntax](https://github.com/Jaliborc/LibItemSearch-1.2/wiki/Search-Syntax)
+[Macro Filters](Macros)  
 
 **For Developers**  
 [Skins API](Skins-API)  
