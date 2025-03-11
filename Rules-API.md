@@ -24,7 +24,7 @@ function(frame, bag, slot, family, info)
 end
 
 function(frame, bag, slot, family, info)
-     return false -- shows no slot
+     return false -- hides all slots
 end
 
 function(frame, bag, slot, family, info)
