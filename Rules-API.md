@@ -7,10 +7,10 @@ To register a rule, besides picking a title and an icon, all you need is to writ
 
 ```lua
 BagBrother.Rules:Register {
-  id: 'MyRule',
-  title: 'My Rule',
-  icon: 'SomeIcon.jpg',
-  filter: function(frame, bag, slot, family, info)
+  id = 'MyRule',
+  title = 'My Rule',
+  icon = 'SomeIcon.jpg',
+  filter = function(frame, bag, slot, family, info)
      -- your logic goes here
   end
 }
