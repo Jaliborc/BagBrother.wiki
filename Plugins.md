@@ -9,6 +9,7 @@ A wide assortment of plugins is available for _Bagnon_ and _Bagnonium_. Here are
 
 #### Additional Features
 * [Bagnon ItemLevel](https://www.curseforge.com/wow/addons/bagnon-itemlevel) - displays item levels on item slots
+* [Bagnon RequiredLevel](https://www.curseforge.com/wow/addons/bagnon-requiredlevel) - reds out items that you do not have the required level/profession for
 * [Bagnon Extra](https://www.curseforge.com/wow/addons/bagnon-extra) - adds extra information to item slots
 * [Bagnon Equipment](https://www.curseforge.com/wow/addons/bagnon-equipment) - marks items according to your equipment sets
 
