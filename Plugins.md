@@ -5,7 +5,7 @@ A wide assortment of plugins is available for _Bagnon_ and _Bagnonium_. Here are
 #### Addon Support
 * [Bagnon Masque](https://www.curseforge.com/wow/addons/bagnon-facade) - allows you to choose between different themes
 * [Bagnon Scrap](https://www.curseforge.com/wow/addons/bagnon-scrap) - marks _Scrap_ items and adds a _Scrap_ ruleset
-* [Bagnon BankStack](https://www.curseforge.com/wow/addons/combuctor_bankstack) - adds a BankStack button to the inventory frame
+* [Bagnon BankStack](https://www.curseforge.com/wow/addons/combuctor_bankstack) - adds a BankStack button to the each frame
 
 #### Additional Features
 * [Bagnon ItemLevel](https://www.curseforge.com/wow/addons/bagnon-itemlevel) - displays item levels on item slots
